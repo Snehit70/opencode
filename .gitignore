@@ -1,0 +1,22 @@
+# Secrets & Auth (NEVER commit)
+antigravity-accounts.json
+auth.json
+*credentials*
+*secret*
+*token*
+
+# Auto-generated
+node_modules/
+package.json
+bun.lock
+
+# Cache/Logs
+*.log
+.cache/
+antigravity-quota-cache.json
+supermemory.jsonc
+.gitignore
+antigravity-signature-cache.json
+antigravity-logs/
+kiro-gateway/
+antigravity-accounts.json.*.tmp

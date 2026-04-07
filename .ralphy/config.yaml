@@ -1,0 +1,29 @@
+project:
+  name: "opencode-config"
+  language: "TypeScript"
+  framework: "Node.js"
+
+commands:
+  test: "bun test"
+  lint: "biome check ."
+  build: "bun run build"
+
+rules:
+  - "use CommonJS modules (require/module.exports) for tooling scripts"
+  - "use 2 spaces for indentation, semicolons, single quotes"
+  - "follow conventional commits (feat:, fix:, chore:, refactor:)"
+  - "handle errors gracefully with try/catch for JSON/file operations"
+  - "prefer async/await over raw Promises"
+  - "maintain JSONC structure in oh-my-opencode.jsonc"
+  - "never commit credentials or files matching *token*, *secret*, *credential*"
+
+boundaries:
+  never_touch:
+    - "node_modules/**"
+    - "*.log"
+    - "antigravity-accounts.json"
+    - "antigravity-logs/**"
+    - "*.lock"
+
+capabilities:
+  browser: "auto"

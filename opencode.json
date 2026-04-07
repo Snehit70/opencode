@@ -1,0 +1,465 @@
+{
+  "disabled_providers": [
+    "openrouter",
+    "kimi-for-coding",
+    "groq",
+    "google"
+  ],
+  "plugin": [
+    "opencode-supermemory@latest",
+    "opencode-antigravity-auth@latest",
+    "./plugin/bun-enforcer",
+    "./plugin/commit-enforcer",
+    "./plugin/branch-guard"
+  ],
+  "provider": {
+    "kiro": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Kiro Gateway",
+      "options": {
+        "baseURL": "http://localhost:8765/v1",
+        "apiKey": "a1246f9673765719ec431c35ace48d6b"
+      },
+      "models": {
+        "claude-sonnet-4.5": {
+          "name": "Claude Sonnet 4.5 (Kiro)",
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 8000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "claude-haiku-4.5": {
+          "name": "Claude Haiku 4.5 (Kiro)",
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 4000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    "github-copilot": {
+      "whitelist": [
+        "claude-sonnet-4.5",
+        "claude-opus-4.5",
+        "gpt-5.2-codex",
+        "gpt-5.4"
+      ]
+    },
+    "openai": {
+      "whitelist": [
+        "gpt-5.4",
+        "gpt-5.4-pro",
+        "gpt-5-mini",
+        "gpt-5-nano",
+        "gpt-5.3-codex"
+      ],
+      "models": {
+        "gpt-5.4": {
+          "name": "OpenAI GPT-5.4",
+          "limit": {
+            "context": 256000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "gpt-5.4-pro": {
+          "name": "OpenAI GPT-5.4 Pro",
+          "limit": {
+            "context": 256000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    "anthropic": {
+      "npm": "@ai-sdk/anthropic",
+      "name": "AMP Proxy (Claude)",
+      "whitelist": [
+        "claude-opus-4-6",
+        "claude-sonnet-4-6",
+        "claude-opus-4-5-20251101",
+        "claude-sonnet-4-5-20250929",
+        "claude-haiku-4-5-20251001"
+      ],
+      "options": {
+        "baseURL": "http://localhost:42424",
+        "apiKey": "dummy-key"
+      },
+      "models": {
+        "claude-opus-4-6": {
+          "name": "AMP: Opus 4.6",
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 128000
+          },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          }
+        },
+        "claude-sonnet-4-6": {
+          "name": "AMP: Sonnet 4.6",
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 64000
+          },
+          "modalities": {
+            "input": ["text", "image", "pdf"],
+            "output": ["text"]
+          }
+        },
+        "claude-opus-4-5-20251101": {
+          "name": "AMP: Opus 4.5",
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 32000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "claude-sonnet-4-5-20250929": {
+          "name": "AMP: Sonnet 4.5",
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 16000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "claude-haiku-4-5-20251001": {
+          "name": "AMP: Haiku 4.5",
+          "attachment": true,
+          "limit": {
+            "context": 200000,
+            "output": 8000
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image",
+              "pdf"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    },
+    "cerebras": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Cerebras Inference",
+      "whitelist": [
+        "gpt-oss-120b"
+      ],
+      "options": {
+        "baseURL": "https://api.cerebras.ai/v1",
+        "apiKey": "csk-85crrnc4hhw2nywd2ej5e2f6jvcjdcrke4fep4tv92d4vpe3"
+      },
+      "models": {
+        "gpt-oss-120b": {
+          "name": "GPT OSS 120B",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        }
+      }
+    },
+    "kilocode": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Kilo Code (Free Models)",
+      "options": {
+        "baseURL": "http://localhost:42425/v1",
+        "apiKey": "dummy-key"
+      },
+      "whitelist": [
+        "stepfun/step-3.5-flash:free",
+        "minimax/minimax-m2.5:free",
+        "xiaomi/mimo-v2-pro:free",
+        "arcee-ai/trinity-large-preview:free",
+        "giga-potato",
+        "giga-potato-thinking",
+        "corethink:free",
+        "openrouter/free",
+        "qwen/qwen3-vl-30b-a3b-thinking",
+        "qwen/qwen3-vl-235b-a22b-thinking",
+        "qwen/qwen3-235b-a22b-thinking-2507"
+      ],
+      "models": {
+        "stepfun/step-3.5-flash:free": {
+          "name": "Step 3.5 Flash",
+          "limit": {
+            "context": 256000,
+            "output": 256000
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "minimax/minimax-m2.5:free": {
+          "name": "MiniMax M2.5",
+          "limit": {
+            "context": 204800,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "xiaomi/mimo-v2-pro:free": {
+          "name": "Xiaomi MiMo-V2-Pro",
+          "limit": {
+            "context": 1048576,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "arcee-ai/trinity-large-preview:free": {
+          "name": "Arcee Trinity Large",
+          "limit": {
+            "context": 131000,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "giga-potato": {
+          "name": "Giga Potato",
+          "limit": {
+            "context": 256000,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "giga-potato-thinking": {
+          "name": "Giga Potato Thinking",
+          "limit": {
+            "context": 256000,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "corethink:free": {
+          "name": "Corethink",
+          "limit": {
+            "context": 78000,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "openrouter/free": {
+          "name": "OpenRouter Auto",
+          "limit": {
+            "context": 200000,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen/qwen3-vl-30b-a3b-thinking": {
+          "name": "Qwen3 VL 30B",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen/qwen3-vl-235b-a22b-thinking": {
+          "name": "Qwen3 VL 235B",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        },
+        "qwen/qwen3-235b-a22b-thinking-2507": {
+          "name": "Qwen3 235B Thinking (Free) - 131K context",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          },
+          "modalities": {
+            "input": [
+              "text"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "mcp": {
+    "tavily": {
+      "type": "remote",
+      "url": "https://mcp.tavily.com/mcp/?tavilyApiKey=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",
+      "timeout": 60000
+    },
+    "memory": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "@modelcontextprotocol/server-memory"
+      ],
+      "environment": {
+        "MEMORY_FILE_PATH": "/home/snehit/.config/opencode/memory.jsonl"
+      }
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "gmail": {
+      "type": "local",
+      "command": [
+        "npx",
+        "@gongrzhe/server-gmail-autoauth-mcp"
+      ],
+      "timeout": 30000
+    },
+    "context7": {
+      "type": "local",
+      "command": [
+        "bunx",
+        "-y",
+        "@upstash/context7-mcp"
+      ]
+    }
+  },
+  "compaction": {
+    "auto": false
+  },
+  "$schema": "https://opencode.ai/config.json"
+}
